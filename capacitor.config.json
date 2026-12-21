@@ -1,0 +1,13 @@
+{
+  "appId": "com.wael.gamenet.mobile",
+  "appName": "گیم‌نت موبایل",
+  "webDir": "mobile-dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#080c17"
+  }
+}

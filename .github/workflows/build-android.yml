@@ -1,0 +1,83 @@
+name: Build Android App (.apk)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Wael GameNet Mobile APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configure Pre-installed Android SDK
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "Using Android SDK at: $SDK_DIR"
+          ls -la "$SDK_DIR"
+          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Install ImageMagick (for icon sizing)
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Install Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Mobile Web Bundle (mobile-dist)
+        run: npm run build:android-web
+
+      - name: Generate & Configure Android Project (Capacitor)
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          node scripts/configure-android.mjs
+          npx cap sync android
+          echo "sdk.dir=${ANDROID_HOME}" > android/local.properties
+
+      - name: Build Installable APK (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare APK Filename
+        run: |
+          mkdir -p release-android
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-android/Wael-GameNet-Mobile.apk
+          ls -lh release-android/
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ vars.PUBLIC_RELEASE_REPO || github.repository }}
+          token: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          tag_name: android-v1.0.${{ github.run_number }}
+          name: Wael GameNet Mobile Android v1.0.${{ github.run_number }}
+          draft: false
+          prerelease: false
+          make_latest: false
+          generate_release_notes: true
+          files: release-android/Wael-GameNet-Mobile.apk

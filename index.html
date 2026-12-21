@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <title>مدیریت و صندوق گیم‌نت | GameNet Manager</title>
+    <meta name="description" content="نرم‌افزار جامع مدیریت، صندوق و تایمر ایستگاه‌های بازی گیم‌نت (PS5، بیلیارد، VR، کامپیوتر) همراه با بوفه، مسابقات و حساب دفتری" />
+    <meta property="og:title" content="مدیریت و صندوق گیم‌نت | GameNet Manager" />
+    <meta property="og:description" content="نرم‌افزار جامع مدیریت، صندوق و تایمر ایستگاه‌های بازی گیم‌نت (PS5، بیلیارد، VR، کامپیوتر) همراه با بوفه، مسابقات و حساب دفتری" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      @media print {
+        body * {
+          visibility: hidden !important;
+        }
+        #printable-receipt, #printable-receipt * {
+          visibility: visible !important;
+        }
+        #printable-receipt {
+          position: fixed !important;
+          left: 0 !important;
+          top: 0 !important;
+          width: 80mm !important;
+          max-width: 100% !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          background: white !important;
+          color: black !important;
+          box-shadow: none !important;
+          border: none !important;
+          z-index: 9999999 !important;
+        }
+        @page {
+          size: 80mm auto;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100 dark:bg-[var(--app-bg)] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

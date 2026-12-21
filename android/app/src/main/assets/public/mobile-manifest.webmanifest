@@ -1,0 +1,35 @@
+{
+  "id": "/mobile.html",
+  "name": "مدیریت موبایل گیم‌نت",
+  "short_name": "گیم‌نت",
+  "description": "نسخه موبایل و همراه سیستم مدیریت گیم‌نت، تایمر ایستگاه‌ها، بوفه، دفتر مشتریان و آمار ۱۰ روزه",
+  "start_url": "/mobile.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "theme_color": "#080c17",
+  "background_color": "#080c17",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
