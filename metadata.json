@@ -1,6 +1,0 @@
-{
-  "name": " GameNet Manager",
-  "description": "نرم‌افزار جامع مدیریت، صندوق و تایمر ایستگاه‌های بازی گیم‌نت (PS5، بیلیارد، VR، کامپیوتر) همراه با بوفه، مسابقات و حساب دفتری",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
